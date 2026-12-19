@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "livepeer-ai-nodes" # Unique identifier for your node. Immutable after creation.
 description = "Real-time streaming for ComfyUI using the Livepeer gateway trickle protocol. Frames are published directly to orchestrators and outputs are pulled via trickle subscribe."
-version = "1.0.3" # Custom Node version. Must be semantically versioned.
+version = "1.1.0" # Custom Node version. Must be semantically versioned.
 # license = { file = "LICENSE.txt" } # Uncomment and add LICENSE.txt file if needed
 dependencies = [
     "av>=14.0.0",
@@ -21,7 +21,9 @@ dependencies = [
     "aiohttp>=3.9.0",
     "protobuf>=6.33.0",
     "comfyui-frontend-package>=1.32.5",
-    "livepeer-gateway @ git+https://github.com/eliteprox/livepeer-python-gateway.git@e80e539ee4336afe36543e1fa5380dd0d6c7c0f9",
+    "livepeer-gateway @ git+https://github.com/livepeer/livepeer-python-gateway.git@9511f082dc5635d93e440f60c06547a784e4b8df",
+    "livepeer-runner-contract @ git+https://github.com/NE-Build-Track/live-runner-standard.git@3669351ce45be2c4b55236a61e641597cec79689#subdirectory=python/runner-contract",
+    "livepeer-runner-registry @ git+https://github.com/NE-Build-Track/live-runner-standard.git@3669351ce45be2c4b55236a61e641597cec79689#subdirectory=python/runner-registry",
     "torch",
     "torchvision",
     "torchaudio",
