@@ -9,6 +9,10 @@ description = "Real-time streaming for ComfyUI using the Livepeer gateway trickl
 version = "1.1.0" # Custom Node version. Must be semantically versioned.
 # license = { file = "LICENSE.txt" } # Uncomment and add LICENSE.txt file if needed
 dependencies = [
+    "websockets>=15,<17",
+    "jsonschema>=4.23",
+    "keyring>=25",
+    "httpx>=0.27",
     "av>=14.0.0",
     "numpy>=2.0.0",
     "opencv-python>=4.5.0",
@@ -43,3 +47,6 @@ exclude = ["tests*", "workflows*", "docs*"]
 PublisherId = "livepeer-comfystream"
 DisplayName = "Livepeer AI Streaming"
 Icon = "https://raw.githubusercontent.com/livepeer/comfystream-docs/main/logo/icon-light-120px.svg" # SVG, PNG, JPG or GIF (MAX. 800x400px)
+
+[tool.setuptools.package-data]
+nodes = ["gateway_manifest.json", "js/*.js"]

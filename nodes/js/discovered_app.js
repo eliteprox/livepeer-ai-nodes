@@ -41,10 +41,11 @@ function renderFields(box, choice, saved, message) {
     for (const field of fields) {
         const row = document.createElement("label");
         row.style.cssText = "display:flex;flex-direction:column;gap:2px;color:#edf3ff;font-size:12px;";
-        row.textContent = field.name;
+        row.textContent = field.name + (field.required ? " *" : "");
         let input;
         if (Array.isArray(field.enum)) {
             input = document.createElement("select");
+            if (!field.required) input.append(new Option("", ""));
             for (const option of field.enum) {
                 const item = document.createElement("option");
                 item.value = String(option);
@@ -69,7 +70,10 @@ function renderFields(box, choice, saved, message) {
         else if (initial != null) input.value = typeof initial === "string" ? initial : JSON.stringify(initial).replace(/^"|"$/g, "");
         input.style.cssText = "width:100%;box-sizing:border-box;padding:4px 6px;color:#edf3ff;background:#0a1020;border:1px solid #4b5f87;border-radius:6px;";
         if (field.multiline) input.rows = 3;
-        input.addEventListener("input", () => box.widget?.callback?.(box.widget.value));
+        input.addEventListener("input", () => {
+            box.dataset.value = JSON.stringify(readFields(box));
+            box.widget?.callback?.(box.widget.value);
+        });
         input.addEventListener("change", () => box.widget?.callback?.(box.widget.value));
         row.append(input);
         box.append(row);
@@ -91,19 +95,20 @@ function appPicker(node, inputName, inputData) {
     const widget = node.addDOMWidget(inputName, "LIVEPEER_APP", wrapper, {
         getValue() { return input.value.trim(); },
         setValue(value) {
-            input.value = value == null ? "" : String(value);
+            node.savedCapability = value == null ? "" : String(value);
+            input.value = node.savedCapability;
             showFields();
         },
     });
 
     function fillSelect(catalog) {
-        const selected = input.value;
+        const selected = input.value || node.savedCapability;
         input.replaceChildren();
         const blank = document.createElement("option");
         blank.value = "";
         const audioOnly = Boolean(node.constructor?.livepeerAudio);
         const choices = (catalog?.choices || []).filter((choice) => (
-            audioOnly ? audioChoice(choice) : !audioChoice(choice)
+            node.constructor.livepeerGateway || (audioOnly ? audioChoice(choice) : !audioChoice(choice))
         ));
         blank.textContent = choices.length ? "Select a capability" : (catalog?.message || "No capabilities");
         input.append(blank);
@@ -118,7 +123,7 @@ function appPicker(node, inputName, inputData) {
     }
 
     async function load() {
-        const response = await fetch(APPS_PATH);
+        const response = await fetch(node.constructor.livepeerGateway ? "/livepeer-ai-nodes/gateway/models" : APPS_PATH);
         const payload = await response.json().catch(() => ({}));
         if (!response.ok) {
             node.livepeerCatalog = { choices: [], message: payload.message || `Discovery failed (${response.status})` };
@@ -145,7 +150,12 @@ function appPicker(node, inputName, inputData) {
     }
 
     fillSelect(null);
-    input.addEventListener("change", () => { widget.callback?.(widget.value); showFields(); });
+    input.addEventListener("change", () => {
+        node.savedCapability = input.value;
+        if (node.livepeerFields) node.livepeerFields.dataset.value = "{}";
+        widget.callback?.(widget.value);
+        showFields();
+    });
     refresh.addEventListener("pointerdown", (event) => { event.preventDefault(); event.stopPropagation(); });
     refresh.addEventListener("click", (event) => {
         event.preventDefault();
@@ -177,7 +187,8 @@ function fieldsWidget(node, inputName) {
 app.registerExtension({
     name: "Livepeer.DiscoveredApp",
     async beforeRegisterNodeDef(nodeType, nodeData) {
-        if (nodeData.name !== "LivepeerRemoteFrames" && nodeData.name !== "LivepeerRemoteAudio") return;
+        if (!["LivepeerRemoteFrames", "LivepeerRemoteAudio", "LivepeerGateway"].includes(nodeData.name)) return;
+        nodeType.livepeerGateway = nodeData.name === "LivepeerGateway";
         nodeType.livepeerAudio = nodeData.name === "LivepeerRemoteAudio";
         const appSpec = nodeData.input?.required?.app;
         if (appSpec) nodeData.input.required.app = ["LIVEPEER_APP", appSpec[1] || {}];

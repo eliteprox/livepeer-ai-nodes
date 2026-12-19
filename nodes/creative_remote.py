@@ -103,6 +103,11 @@ def register_discovery_routes():
     async def discovery_apps(_request):
         return web.json_response(await fetch_catalog())
 
+    @routes.get("/livepeer-ai-nodes/gateway/models")
+    async def gateway_models(_request):
+        from .gateway_node import public_catalog
+        return web.json_response(await public_catalog())
+
     register_discovery_routes._registered = True
 
 
