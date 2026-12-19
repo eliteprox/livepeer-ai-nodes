@@ -1,0 +1,29 @@
+{
+  "models": {
+    "ACE-Step/Ace-Step1.5": {
+      "openapi_url": "https://github.com/eliteprox/comfystream/releases/download/openapi-b372d09b51d3ee19cac45a021eac40464fe0dcfc/ace-music.openapi.json",
+      "sha256": "d10ddd1e1ed571f05681cad6a9fee8f52e8dc3e30c60fd8b65726a1c5170cab2"
+    },
+    "ZhengPeng7/BiRefNet": {
+      "openapi_url": "https://github.com/eliteprox/comfystream/releases/download/openapi-b372d09b51d3ee19cac45a021eac40464fe0dcfc/birefnet.openapi.json",
+      "sha256": "99b73d656e23a8c974104a33b2ed830b7dced4e31442e428aa73ddb7891caa66"
+    },
+    "black-forest-labs/FLUX.2-klein-4B": {
+      "openapi_url": "https://github.com/eliteprox/comfystream/releases/download/openapi-b372d09b51d3ee19cac45a021eac40464fe0dcfc/flux-image.openapi.json",
+      "sha256": "a9955eb3e860fcd077bc3ed3d210d781c383a604b0ca305c71c78b351f8be8b3"
+    },
+    "openai/whisper-large-v3-turbo": {
+      "openapi_url": "https://github.com/eliteprox/comfystream/releases/download/openapi-b372d09b51d3ee19cac45a021eac40464fe0dcfc/whisper.openapi.json",
+      "sha256": "5c4fd55f6227b2fd1c554bc66c7bc281d5a887082708d0d0ea1c7875b16729fb"
+    },
+    "stabilityai/TripoSR": {
+      "openapi_url": "https://github.com/eliteprox/comfystream/releases/download/openapi-b372d09b51d3ee19cac45a021eac40464fe0dcfc/triposr.openapi.json",
+      "sha256": "291867bbae9779195de8a8c1ea753d7e0486a790c17da750bc61a91727b8a0a8"
+    },
+    "voice-agent": {
+      "openapi_url": "https://github.com/eliteprox/comfystream/releases/download/openapi-b372d09b51d3ee19cac45a021eac40464fe0dcfc/voice-agent.openapi.json",
+      "sha256": "a10929afaf20f3332e6cdc5c2511a761d6f3034c1035b40152e6daabee0eeeaa"
+    }
+  },
+  "revision": "b372d09b51d3ee19cac45a021eac40464fe0dcfc"
+}

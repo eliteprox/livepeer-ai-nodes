@@ -261,3 +261,7 @@ This repository does not include a license file.
 Built with:
 - [Livepeer Gateway Python SDK](https://github.com/livepeer/livepeer-python-gateway)
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI)
+
+## Inference Gateway preview
+
+[Configure the OpenAI-compatible gateway node and dynamic media forms](docs/gateway.md).

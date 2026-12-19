@@ -18,3 +18,8 @@ livepeer-runner-registry @ git+https://github.com/NE-Build-Track/live-runner-sta
 torch
 torchvision
 torchaudio
+keyring>=25
+
+jsonschema>=4.23
+
+websockets>=15,<17

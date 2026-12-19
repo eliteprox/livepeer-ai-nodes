@@ -19,7 +19,7 @@ def _load_node_mappings() -> tuple[dict, dict]:
     import sys
 
     from . import creative_remote, frame_nodes, js, pipeline_config_sdxl, pymthouse_login, remote_sessions
-    from . import remote_workflow, session_recorder, stream_url_node
+    from . import gateway_node, remote_workflow, session_recorder, stream_url_node
 
     base_logger = logging.getLogger("comfyui_trickle")
     has_handler = any(getattr(handler, "_comfyui_trickle_handler", False) for handler in base_logger.handlers)
@@ -37,6 +37,7 @@ def _load_node_mappings() -> tuple[dict, dict]:
         session_recorder,
         remote_workflow,
         creative_remote,
+        gateway_node,
         remote_sessions,
         frame_nodes,
         stream_url_node,
